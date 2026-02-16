@@ -266,7 +266,7 @@ class VoidStrangerWorld(World):
             
             # iterate through the list of alternate floor exits until it finds an accessible one or exhausts the list
             if shortcut_list != []:
-                for shortcut in shortcut_list:
+                for shortcut in shortcut_list[:]:
                     result, current_brane, brane_index = self.check_floor_connection(state, shortcut, current_brane, brane_index)
                     shortcut_list.remove(shortcut)
                     if result:
